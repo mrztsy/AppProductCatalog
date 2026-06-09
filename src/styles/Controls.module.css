@@ -42,6 +42,162 @@
   font-weight: 500;
 }
 
+.priceWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.32rem 0.45rem;
+}
+
+.priceLabel {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.priceInput {
+  width: 76px;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  outline: none;
+  padding: 0.34rem 0.45rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.priceInput:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.priceInput::placeholder {
+  color: var(--muted);
+}
+
+.priceDash {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.priceReset {
+  background: transparent;
+  border: none;
+  color: var(--gold);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.25rem 0.35rem;
+}
+
+.priceReset:hover {
+  color: var(--text);
+}
+
+.ratingWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.32rem 0.45rem;
+}
+
+.ratingLabel {
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ratingField {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 112px;
+}
+
+.ratingStar {
+  color: var(--accent);
+  font-size: 0.78rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.ratingButton {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  outline: none;
+  cursor: pointer;
+  padding: 0.34rem 0.55rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ratingChevron {
+  margin-left: auto;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.ratingButton:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.ratingMenu {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+  padding: 0.25rem;
+  z-index: 50;
+}
+
+.ratingOption {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  padding: 0.45rem 0.5rem;
+  text-align: left;
+}
+
+.ratingOption:hover,
+.ratingOptionActive {
+  background: var(--surface2);
+}
+
 .sortWrap {
   position: relative;
   flex-shrink: 0;
@@ -76,4 +232,32 @@
 
 @media (max-width: 640px) {
   .inner { padding: 0.75rem 1rem; }
+  .priceWrap {
+    order: 2;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .priceInput {
+    flex: 1;
+    width: auto;
+  }
+  .ratingWrap {
+    order: 3;
+    width: 100%;
+  }
+  .ratingField {
+    flex: 1;
+    width: auto;
+  }
+  .ratingButton {
+    flex: 1;
+    width: auto;
+  }
+  .sortWrap {
+    order: 4;
+    width: 100%;
+  }
+  .sort {
+    width: 100%;
+  }
 }

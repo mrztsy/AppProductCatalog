@@ -21,6 +21,8 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState('all')
   const [search,         setSearch]         = useState('')
   const [sort,           setSort]           = useState('default')
+  const [priceRange,     setPriceRange]     = useState({ min: '', max: '' })
+  const [minRating,      setMinRating]      = useState('')
   const [selected,       setSelected]       = useState(null)
   const [cartOpen,       setCartOpen]       = useState(false)
 
@@ -99,8 +101,20 @@ export default function App() {
   const cartTotal = cart.reduce((a, c) => a + c.price * c.qty, 0)
 
   // ── Filtered + sorted products ───────────────────────────
+  const minPrice = priceRange.min === '' ? null : Number(priceRange.min)
+  const maxPrice = priceRange.max === '' ? null : Number(priceRange.max)
+  const hasMinPrice = Number.isFinite(minPrice)
+  const hasMaxPrice = Number.isFinite(maxPrice)
+  const lowerPrice = hasMinPrice && hasMaxPrice ? Math.min(minPrice, maxPrice) : minPrice
+  const upperPrice = hasMinPrice && hasMaxPrice ? Math.max(minPrice, maxPrice) : maxPrice
+  const minRatingValue = minRating === '' ? null : Number(minRating)
+  const hasMinRating = Number.isFinite(minRatingValue)
+
   const displayed = products
     .filter(p => p.title.toLowerCase().includes(search.toLowerCase()))
+    .filter(p => !hasMinPrice || p.price >= lowerPrice)
+    .filter(p => !hasMaxPrice || p.price <= upperPrice)
+    .filter(p => !hasMinRating || p.rating.rate >= minRatingValue)
     .sort((a, b) => {
       if (sort === 'price-asc')  return a.price - b.price
       if (sort === 'price-desc') return b.price - a.price
@@ -123,6 +137,10 @@ export default function App() {
         onCategory={handleCategory}
         sort={sort}
         onSort={setSort}
+        priceRange={priceRange}
+        onPriceRange={setPriceRange}
+        minRating={minRating}
+        onMinRating={setMinRating}
       />
 
       <main className="app-main">
