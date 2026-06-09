@@ -1,29 +1,31 @@
 .stars {
   display: inline-flex;
-  gap: 0.2px;
-  color: var(--accent);
-  font-size: 0.65rem;
-  letter-spacing: 0.5px;
+  gap: 1px;
+  font-size: var(--stars-size, 0.65rem);
   line-height: 1;
+  vertical-align: middle;
 }
 
 .star {
-  display: inline-block;
-  width: 0.7em;
-}
-
-.halfStar {
-  display: inline-block;
-  width: 0.7em;
-  overflow: hidden;
   position: relative;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
 }
 
-.halfStar::after {
-  content: "☆";
+.empty,
+.filled {
   position: absolute;
-  left: 0;
+  inset: 0;
+  display: block;
+}
+
+.empty {
+  color: #cbd5e1;
+}
+
+.filled {
   color: var(--accent);
-  width: 50%;
   overflow: hidden;
+  white-space: nowrap;
 }

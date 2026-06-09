@@ -1,23 +1,26 @@
 import styles from "../styles/StarsRating.module.css";
 
-export default function StarsRating({ rate }) {
-  const full = Math.floor(rate);
-  const hasHalf = rate - full >= 0.5;
-  const empty = 5 - full - (hasHalf ? 1 : 0);
+export default function StarsRating({ rate, size }) {
+  const roundedRate = Math.round(rate * 2) / 2;
 
   return (
-    <span className={styles.stars}>
-      {Array.from({ length: full }, (_, i) => (
-        <span key={`full-${i}`} className={styles.star}>
-          ★
-        </span>
-      ))}
-      {hasHalf && <span className={styles.halfStar}>★</span>}
-      {Array.from({ length: empty }, (_, i) => (
-        <span key={`empty-${i}`} className={styles.star}>
-          ☆
-        </span>
-      ))}
+    <span
+      className={styles.stars}
+      style={size ? { "--stars-size": size } : undefined}
+      aria-label={`${roundedRate} dari 5`}
+    >
+      {Array.from({ length: 5 }, (_, i) => {
+        const fill = Math.max(0, Math.min(1, roundedRate - i)) * 100;
+
+        return (
+          <span key={i} className={styles.star} aria-hidden="true">
+            <span className={styles.empty}>{"\u2605"}</span>
+            <span className={styles.filled} style={{ width: `${fill}%` }}>
+              {"\u2605"}
+            </span>
+          </span>
+        );
+      })}
     </span>
   );
 }

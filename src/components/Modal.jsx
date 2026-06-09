@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import styles from '../styles/Modal.module.css'
-import { renderStars } from '../utils/stars'
+import StarsRating from './StarsRating'
 
 export default function Modal({ product: p, onClose, onAddToCart }) {
   // close on Escape
@@ -33,9 +33,9 @@ export default function Modal({ product: p, onClose, onAddToCart }) {
             <div className={styles.price}>${p.price.toFixed(2)}</div>
 
             <div className={styles.ratingRow}>
-              <span className={styles.stars}>{renderStars(p.rating.rate)}</span>
+              <StarsRating rate={p.rating.rate} size="0.9rem" />
               <span className={styles.ratingText}>
-                {p.rating.rate} dari 5 &nbsp;·&nbsp; {p.rating.count} ulasan
+                {p.rating.rate} dari 5 &nbsp;-&nbsp; {p.rating.count} ulasan
               </span>
             </div>
 

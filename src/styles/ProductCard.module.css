@@ -79,7 +79,6 @@
   align-items: center;
   gap: 0.2rem;
 }
-.stars { color: var(--accent); font-size: 0.65rem; letter-spacing: 0.5px; }
 .ratingCount { font-size: 0.68rem; color: var(--muted); font-family: var(--font-sans); }
 
 .addBtn {
