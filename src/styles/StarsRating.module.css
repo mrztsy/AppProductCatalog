@@ -1,0 +1,29 @@
+.stars {
+  display: inline-flex;
+  gap: 0.2px;
+  color: #f5c842;
+  font-size: 0.65rem;
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+
+.star {
+  display: inline-block;
+  width: 0.7em;
+}
+
+.halfStar {
+  display: inline-block;
+  width: 0.7em;
+  overflow: hidden;
+  position: relative;
+}
+
+.halfStar::after {
+  content: "☆";
+  position: absolute;
+  left: 0;
+  color: #f5c842;
+  width: 50%;
+  overflow: hidden;
+}
