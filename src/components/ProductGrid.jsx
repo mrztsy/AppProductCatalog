@@ -1,4 +1,4 @@
-import styles from './ProductGrid.module.css'
+import styles from '../styles/ProductGrid.module.css'
 import ProductCard from './ProductCard'
 import Skeleton from './Skeleton'
 

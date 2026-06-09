@@ -1,4 +1,4 @@
-import styles from "./ProductCard.module.css";
+import styles from "../styles/ProductCard.module.css";
 import StarsRating from "./StarsRating";
 
 export default function ProductCard({

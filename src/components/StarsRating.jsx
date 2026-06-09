@@ -1,4 +1,4 @@
-import styles from "./StarsRating.module.css";
+import styles from "../styles/StarsRating.module.css";
 
 export default function StarsRating({ rate }) {
   const full = Math.floor(rate);

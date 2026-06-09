@@ -1,4 +1,4 @@
-import styles from './Skeleton.module.css'
+import styles from '../styles/Skeleton.module.css'
 
 export default function Skeleton({ delay = 0 }) {
   return (

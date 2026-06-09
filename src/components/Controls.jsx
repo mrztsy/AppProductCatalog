@@ -1,4 +1,4 @@
-import styles from './Controls.module.css'
+import styles from '../styles/Controls.module.css'
 
 export default function Controls({ categories, activeCategory, onCategory, sort, onSort }) {
   return (

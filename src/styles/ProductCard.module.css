@@ -11,8 +11,8 @@
 }
 .card:hover {
   transform: translateY(-5px);
-  border-color: rgba(201, 168, 76, 0.45);
-  box-shadow: 0 16px 48px rgba(0,0,0,0.45), 0 0 0 1px rgba(201,168,76,0.12);
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(37, 99, 235, 0.08);
 }
 
 .imgWrap {
@@ -41,7 +41,7 @@
 }
 
 .tag {
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.62rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -68,7 +68,7 @@
 }
 
 .price {
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 1rem;
   font-weight: 500;
   color: var(--gold2);
@@ -79,8 +79,8 @@
   align-items: center;
   gap: 0.2rem;
 }
-.stars { color: #f5c842; font-size: 0.65rem; letter-spacing: 0.5px; }
-.ratingCount { font-size: 0.68rem; color: var(--muted); font-family: 'DM Mono', monospace; }
+.stars { color: var(--accent); font-size: 0.65rem; letter-spacing: 0.5px; }
+.ratingCount { font-size: 0.68rem; color: var(--muted); font-family: var(--font-sans); }
 
 .addBtn {
   display: flex;
@@ -94,7 +94,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   color: var(--muted);
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   letter-spacing: 0.04em;
   cursor: pointer;
@@ -103,6 +103,6 @@
 .addBtn:hover {
   background: var(--gold);
   border-color: var(--gold);
-  color: #000;
+  color: #fff;
 }
 .addBtn:active { transform: scale(0.98); }

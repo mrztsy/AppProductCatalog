@@ -1,4 +1,4 @@
-import styles from './Toast.module.css'
+import styles from '../styles/Toast.module.css'
 
 export default function Toast({ toasts }) {
   if (!toasts.length) return null

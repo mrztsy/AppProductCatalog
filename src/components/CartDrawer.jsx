@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import styles from './CartDrawer.module.css'
+import styles from '../styles/CartDrawer.module.css'
 
 export default function CartDrawer({ open, cart, total, onClose, onRemove, onUpdateQty }) {
   useEffect(() => {

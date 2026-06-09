@@ -1,7 +1,7 @@
 .backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.5);
+  background: rgba(15, 23, 42, 0.35);
   backdrop-filter: blur(4px);
   z-index: 150;
   animation: fadeIn 0.2s ease;
@@ -21,7 +21,7 @@
   flex-direction: column;
   transform: translateX(100%);
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: -16px 0 48px rgba(0,0,0,0.4);
+  box-shadow: -16px 0 48px rgba(15, 23, 42, 0.16);
 }
 .drawer.open { transform: translateX(0); }
 
@@ -37,14 +37,14 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-sans);
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--text);
 }
 .count {
   background: var(--gold);
-  color: #000;
+  color: #fff;
   border-radius: 999px;
   min-width: 20px;
   height: 20px;
@@ -52,7 +52,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   font-weight: 700;
 }
@@ -88,7 +88,7 @@
   color: var(--muted);
 }
 .emptyIcon { font-size: 2.5rem; opacity: 0.4; }
-.empty p { font-size: 0.85rem; font-family: 'DM Mono', monospace; }
+.empty p { font-size: 0.85rem; font-family: var(--font-sans); }
 
 .list {
   list-style: none;
@@ -134,7 +134,7 @@
   color: var(--text);
 }
 .itemPrice {
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.88rem;
   color: var(--gold2);
 }
@@ -161,7 +161,7 @@
 }
 .qtyBtn:hover { border-color: var(--gold); color: var(--gold); }
 .qty {
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.8rem;
   min-width: 20px;
   text-align: center;
@@ -197,14 +197,14 @@
   align-items: baseline;
 }
 .totalLabel {
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
 }
 .totalVal {
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 1.3rem;
   color: var(--gold2);
 }
@@ -214,8 +214,8 @@
   background: var(--gold);
   border: none;
   border-radius: 8px;
-  color: #000;
-  font-family: 'DM Mono', monospace;
+  color: #fff;
+  font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 500;
   letter-spacing: 0.06em;
